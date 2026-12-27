@@ -1,0 +1,45 @@
+# Your own Documenso, for signing contracts. Run ./setup.sh in this folder first: it writes .env.
+name: content-os-documenso
+
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: documenso, POSTGRES_DB: documenso, POSTGRES_PASSWORD: "${DB_PASSWORD:?Run ./setup.sh first}" }
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U documenso"], interval: 5s, retries: 20 }
+
+  documenso:
+    image: documenso/documenso:v2.23.1
+    restart: unless-stopped
+    depends_on: { database: { condition: service_healthy } }
+    ports: ["127.0.0.1:${PORT:-3300}:3000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      PORT: 3000
+      NEXT_PUBLIC_WEBAPP_URL: ${DOCUMENSO_URL}
+      NEXT_PRIVATE_INTERNAL_WEBAPP_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXT_PRIVATE_ENCRYPTION_KEY: ${ENCRYPTION_KEY_1}
+      NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY: ${ENCRYPTION_KEY_2}
+      NEXT_PRIVATE_DATABASE_URL: postgres://documenso:${DB_PASSWORD}@database:5432/documenso
+      NEXT_PRIVATE_DIRECT_DATABASE_URL: postgres://documenso:${DB_PASSWORD}@database:5432/documenso
+      NEXT_PUBLIC_UPLOAD_TRANSPORT: database
+      NEXT_PRIVATE_SIGNING_TRANSPORT: local
+      NEXT_PRIVATE_SIGNING_LOCAL_FILE_CONTENTS: ${CERT_P12}
+      NEXT_PRIVATE_SIGNING_PASSPHRASE: ${CERT_PASSWORD}
+      NEXT_PRIVATE_SMTP_TRANSPORT: smtp-auth
+      NEXT_PRIVATE_SMTP_HOST: ${SMTP_HOST:-}
+      NEXT_PRIVATE_SMTP_PORT: ${SMTP_PORT:-587}
+      NEXT_PRIVATE_SMTP_USERNAME: ${SMTP_USERNAME:-}
+      NEXT_PRIVATE_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      NEXT_PRIVATE_SMTP_SECURE: ${SMTP_SECURE:-false}
+      NEXT_PRIVATE_SMTP_UNSAFE_IGNORE_TLS: ${SMTP_IGNORE_TLS:-false}
+      NEXT_PRIVATE_SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Contracts}
+      NEXT_PRIVATE_SMTP_FROM_ADDRESS: ${SMTP_FROM_ADDRESS}
+      # Lets Documenso tell the app about signatures when both run on one machine.
+      NEXT_PRIVATE_WEBHOOK_SSRF_BYPASS_HOSTS: ${WEBHOOK_HOSTS:-host.docker.internal}
+      # Set to true after creating your own account, so strangers can't sign up.
+      NEXT_PUBLIC_DISABLE_SIGNUP: ${DISABLE_SIGNUP:-false}
+
+volumes: { database: {} }

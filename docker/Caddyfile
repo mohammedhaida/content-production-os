@@ -1,0 +1,33 @@
+# The public site. Set SITE_ADDRESS to a domain and Caddy gets the HTTPS certificate by itself.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	# Files only. Supabase's auth and database APIs are not reachable from outside.
+	handle_path /storage/v1/object/* {
+		rewrite * /object{uri}
+		# Uploaded files share the app's address, so they must never run scripts on it.
+		header {
+			>Content-Security-Policy "script-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+			>X-Content-Type-Options nosniff
+		}
+		reverse_proxy storage:5000
+	}
+	handle {
+		reverse_proxy app:3200
+	}
+}
+
+# Inside Docker only: one address for the Supabase services, which the app and worker use.
+http://gateway:8000 {
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000
+	}
+}
+
+# Other sites on this server, for example your own Documenso.
+import /etc/caddy/sites/*.caddy

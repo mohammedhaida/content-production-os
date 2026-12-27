@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+**/.env*
+tests
+test-results
+playwright-report
+supabase/.temp
+supabase/.branches
+*.md
+vitest.config.ts
+playwright.config.ts
+*.tsbuildinfo
+backups

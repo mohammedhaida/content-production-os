@@ -1,0 +1,1 @@
+Extra Caddy sites go here, one *.caddy file each. docker/documenso/setup.sh writes one for Documenso.

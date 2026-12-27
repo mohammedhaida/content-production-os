@@ -1,0 +1,5 @@
+# Added on a server: puts Documenso on the app's network, so the app's Caddy can serve it with HTTPS.
+services:
+  documenso:
+    networks: { default: {}, app: { aliases: [documenso] } }
+networks: { app: { name: content-os_default, external: true } }

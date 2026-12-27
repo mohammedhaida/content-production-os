@@ -1,0 +1,128 @@
+# Run ./setup.sh once first: it writes .env with fresh passwords and keys.
+name: content-os
+
+x-restart: &restart
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+x-app: &app
+  <<: *restart
+  image: content-os:local
+  environment:
+    APP_URL: ${APP_URL:?Run ./setup.sh first}
+    SUPABASE_URL: http://gateway:8000
+    SUPABASE_PUBLIC_URL: ${APP_URL}
+    SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+    SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+    ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    RESEND_API_KEY: ${RESEND_API_KEY:-}
+    SMTP_URL: ${SMTP_URL:-}
+    ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+    OWNER_EMAIL: ${OWNER_EMAIL:-}
+    SANDBOX: ${SANDBOX:-false}
+    HOSTED: ${HOSTED:-false}
+    STRIPE_PLATFORM_SECRET_KEY: ${STRIPE_PLATFORM_SECRET_KEY:-}
+    STRIPE_CONNECT_CLIENT_ID: ${STRIPE_CONNECT_CLIENT_ID:-}
+    STRIPE_CONNECT_WEBHOOK_SECRET: ${STRIPE_CONNECT_WEBHOOK_SECRET:-}
+
+services:
+  gateway:
+    <<: *restart
+    image: caddy:2-alpine
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:?Run ./setup.sh first}" }
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "./docker/sites:/etc/caddy/sites:ro", "caddy:/data"]
+
+  app:
+    <<: *app
+    build: .
+    depends_on: { migrate: { condition: service_completed_successfully }, rest: { condition: service_started }, gateway: { condition: service_started } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3200/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      start_period: 20s
+
+  worker:
+    <<: *app
+    command: ["node_modules/.bin/tsx", "src/worker.ts"]
+    depends_on: { app: { condition: service_healthy } }
+
+  migrate:
+    image: public.ecr.aws/supabase/postgres:17.12.0.012
+    entrypoint: ["bash", "/migrate.sh"]
+    environment: { PGHOST: db, PGUSER: postgres, PGDATABASE: postgres, PGPASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["./docker/migrate.sh:/migrate.sh:ro", "./supabase/migrations:/migrations:ro"]
+    depends_on: { auth: { condition: service_healthy }, storage: { condition: service_healthy } }
+
+  db:
+    <<: *restart
+    image: public.ecr.aws/supabase/postgres:17.12.0.012
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Run ./setup.sh first}" }
+    volumes: ["db:/var/lib/postgresql/data", "./docker/roles.sql:/etc/postgresql.schema.sql:ro"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"], interval: 5s, retries: 30, start_period: 60s }
+
+  auth:
+    <<: *restart
+    image: public.ecr.aws/supabase/gotrue:v2.200.0
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: ${APP_URL}
+      GOTRUE_SITE_URL: ${APP_URL}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      # The app creates accounts and sends every email itself.
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_PASSWORD_MIN_LENGTH: 10
+      GOTRUE_RATE_LIMIT_HEADER: X-Client-Ip
+    healthcheck: { test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9999/health"], interval: 5s, retries: 30 }
+
+  rest:
+    <<: *restart
+    image: public.ecr.aws/supabase/postgrest:v16.8
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_EXTRA_SEARCH_PATH: public,extensions
+      PGRST_DB_MAX_ROWS: 1000
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+
+  storage:
+    <<: *restart
+    image: public.ecr.aws/supabase/storage-api:v1.112.34
+    depends_on: { db: { condition: service_healthy }, rest: { condition: service_started } }
+    environment:
+      ANON_KEY: ${SUPABASE_ANON_KEY}
+      SERVICE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      AUTH_JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      POSTGREST_URL: http://rest:3000
+      FILE_SIZE_LIMIT: 524288000
+      STORAGE_BACKEND: file
+      STORAGE_FILE_BACKEND_PATH: /mnt
+      STORAGE_S3_BUCKET: stub
+      STORAGE_S3_REGION: local
+      TENANT_ID: stub
+      IMAGE_TRANSFORMATION_ENABLED: "false"
+    volumes: ["files:/mnt"]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/status').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 5s, retries: 30 }
+
+  # Demo only: catches every email instead of sending it.
+  inbox:
+    <<: *restart
+    image: public.ecr.aws/supabase/mailpit:v1.31.3
+    profiles: ["demo"]
+    ports: ["127.0.0.1:${INBOX_PORT:-8026}:8025"]
+
+volumes: { db: {}, files: {}, caddy: {} }
