@@ -13,6 +13,14 @@ Sending the contract is one click. After that, the invoice, welcome email, clien
 | Client portal | Clients log in by email, approve content or ask for changes, see results and invoices |
 | Finances | Invoices, expenses, subscriptions, dashboard |
 
+![Home: what needs you today](docs/screenshots/dashboard.png)
+
+| | |
+|---|---|
+| ![Sales pipeline](docs/screenshots/pipeline.png) | ![Client page](docs/screenshots/client.png) |
+| ![Content board](docs/screenshots/content.png) | ![Content calendar](docs/screenshots/calendar.png) |
+| ![Invoices](docs/screenshots/invoices.png) | ![Client portal](docs/screenshots/portal.png) |
+
 ## Try it on your computer
 
 You need Docker with about 4 GB of memory free.
@@ -103,3 +111,7 @@ npm run test:e2e    # the whole client journey in a browser (needs npm run dev a
 ## Hosting many agencies
 
 Set `ALLOW_SIGNUP=true` and `HOSTED=true` (blocks private addresses in user-entered URLs), and add your Stripe Connect keys so agencies can connect with one click. The Connect webhook URL is `<APP_URL>/api/webhooks/stripe/connect`. Each agency's data is separated by database rules, covered in `tests/security.test.ts`.
+
+## License
+
+[GNU AGPL v3](LICENSE). Use it, change it and share it for free. If you run a changed version for other people over a network, you must offer them your source code.
