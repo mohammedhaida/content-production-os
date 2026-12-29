@@ -22,7 +22,7 @@ Sending the contract is one click. After that, the invoice, welcome email, clien
 | ![Content board](docs/screenshots/content.png) | ![Client results](docs/screenshots/portal-performance.png) |
 | ![Invoices](docs/screenshots/invoices.png) | ![Client portal](docs/screenshots/portal.png) |
 
-The clients in these pictures are made up.
+The clients in these pictures are made up. Photos: Unsplash.
 
 **New design, December 2026.** Light and dark mode, a phone layout, client logos, video covers, and a preview of each post on Instagram, TikTok, YouTube and LinkedIn. The first, black version is still here under the tag `black-design`.
 
