@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "agencies": {
                   Row: {
-                    "automations_paused": boolean,"cal_link": string | null,"contract_template": string | null,"created_at": string,"id": string,"name": string,"payment_terms_days": number,"sender_email": string | null,"sender_name": string | null,"slug": string,"webhook_token": string,"welcome_message": string | null
+                    "automations_paused": boolean,"cal_link": string | null,"contract_template": string | null,"created_at": string,"id": string,"logo_path": string | null,"name": string,"payment_terms_days": number,"sender_email": string | null,"sender_name": string | null,"slug": string,"webhook_token": string,"welcome_message": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "automations_paused"?: boolean,"cal_link"?: string | null,"contract_template"?: string | null,"created_at"?: string,"id"?: string,"name": string,"payment_terms_days"?: number,"sender_email"?: string | null,"sender_name"?: string | null,"slug": string,"webhook_token"?: string,"welcome_message"?: string | null
+                    "automations_paused"?: boolean,"cal_link"?: string | null,"contract_template"?: string | null,"created_at"?: string,"id"?: string,"logo_path"?: string | null,"name": string,"payment_terms_days"?: number,"sender_email"?: string | null,"sender_name"?: string | null,"slug": string,"webhook_token"?: string,"welcome_message"?: string | null
                   }
                   Update: {
-                    "automations_paused"?: boolean,"cal_link"?: string | null,"contract_template"?: string | null,"created_at"?: string,"id"?: string,"name"?: string,"payment_terms_days"?: number,"sender_email"?: string | null,"sender_name"?: string | null,"slug"?: string,"webhook_token"?: string,"welcome_message"?: string | null
+                    "automations_paused"?: boolean,"cal_link"?: string | null,"contract_template"?: string | null,"created_at"?: string,"id"?: string,"logo_path"?: string | null,"name"?: string,"payment_terms_days"?: number,"sender_email"?: string | null,"sender_name"?: string | null,"slug"?: string,"webhook_token"?: string,"welcome_message"?: string | null
                   }
                   Relationships: [
                     
@@ -65,14 +65,14 @@ isOneToOne: false
                   ]
                 },"clients": {
                   Row: {
-                    "agency_id": string,"assets_location": string | null,"billing_day": number | null,"billing_email": string | null,"brand_voice": string | null,"challenge": string | null,"closed_at": string | null,"color": number,"competitors": string | null,"contact_name": string | null,"content_pillars": string | null,"contract_sent_at": string | null,"contract_signed_at": string | null,"country": string | null,"created_at": string,"email": string | null,"first_meeting_at": string | null,"handles": string | null,"id": string,"invoice_paid_at": string | null,"invoice_sent_at": string | null,"legal_name": string | null,"max_revisions": number | null,"monthly_retainer_cents": number | null,"more_details": string | null,"name": string,"notes": string | null,"onboarding_filled_at": string | null,"onboarding_sent_at": string | null,"onboarding_token": string,"owner_id": string | null,"package_id": string | null,"platforms": (string)[],"platforms_count": number | null,"posting_times": string | null,"posts_per_month": number | null,"slack_channel_id": string | null,"slack_channel_name": string | null,"source": string | null,"stage": string,"start_date": string | null,"stripe_customer_id": string | null,"stripe_schedule_id": string | null,"target_audience": string | null,"topics_to_avoid": string | null,"website": string | null
+                    "agency_id": string,"assets_location": string | null,"billing_day": number | null,"billing_email": string | null,"brand_voice": string | null,"challenge": string | null,"closed_at": string | null,"color": number,"competitors": string | null,"contact_name": string | null,"content_pillars": string | null,"contract_sent_at": string | null,"contract_signed_at": string | null,"country": string | null,"created_at": string,"email": string | null,"first_meeting_at": string | null,"handles": string | null,"id": string,"invoice_paid_at": string | null,"invoice_sent_at": string | null,"legal_name": string | null,"logo_path": string | null,"max_revisions": number | null,"monthly_retainer_cents": number | null,"more_details": string | null,"name": string,"notes": string | null,"onboarding_filled_at": string | null,"onboarding_sent_at": string | null,"onboarding_token": string,"owner_id": string | null,"package_id": string | null,"platforms": (string)[],"platforms_count": number | null,"posting_times": string | null,"posts_per_month": number | null,"slack_channel_id": string | null,"slack_channel_name": string | null,"source": string | null,"stage": string,"start_date": string | null,"stripe_customer_id": string | null,"stripe_schedule_id": string | null,"target_audience": string | null,"topics_to_avoid": string | null,"website": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "agency_id": string,"assets_location"?: string | null,"billing_day"?: number | null,"billing_email"?: string | null,"brand_voice"?: string | null,"challenge"?: string | null,"closed_at"?: string | null,"color"?: number,"competitors"?: string | null,"contact_name"?: string | null,"content_pillars"?: string | null,"contract_sent_at"?: string | null,"contract_signed_at"?: string | null,"country"?: string | null,"created_at"?: string,"email"?: string | null,"first_meeting_at"?: string | null,"handles"?: string | null,"id"?: string,"invoice_paid_at"?: string | null,"invoice_sent_at"?: string | null,"legal_name"?: string | null,"max_revisions"?: number | null,"monthly_retainer_cents"?: number | null,"more_details"?: string | null,"name"?: string,"notes"?: string | null,"onboarding_filled_at"?: string | null,"onboarding_sent_at"?: string | null,"onboarding_token"?: string,"owner_id"?: string | null,"package_id"?: string | null,"platforms"?: (string)[],"platforms_count"?: number | null,"posting_times"?: string | null,"posts_per_month"?: number | null,"slack_channel_id"?: string | null,"slack_channel_name"?: string | null,"source"?: string | null,"stage"?: string,"start_date"?: string | null,"stripe_customer_id"?: string | null,"stripe_schedule_id"?: string | null,"target_audience"?: string | null,"topics_to_avoid"?: string | null,"website"?: string | null
+                    "agency_id": string,"assets_location"?: string | null,"billing_day"?: number | null,"billing_email"?: string | null,"brand_voice"?: string | null,"challenge"?: string | null,"closed_at"?: string | null,"color"?: number,"competitors"?: string | null,"contact_name"?: string | null,"content_pillars"?: string | null,"contract_sent_at"?: string | null,"contract_signed_at"?: string | null,"country"?: string | null,"created_at"?: string,"email"?: string | null,"first_meeting_at"?: string | null,"handles"?: string | null,"id"?: string,"invoice_paid_at"?: string | null,"invoice_sent_at"?: string | null,"legal_name"?: string | null,"logo_path"?: string | null,"max_revisions"?: number | null,"monthly_retainer_cents"?: number | null,"more_details"?: string | null,"name"?: string,"notes"?: string | null,"onboarding_filled_at"?: string | null,"onboarding_sent_at"?: string | null,"onboarding_token"?: string,"owner_id"?: string | null,"package_id"?: string | null,"platforms"?: (string)[],"platforms_count"?: number | null,"posting_times"?: string | null,"posts_per_month"?: number | null,"slack_channel_id"?: string | null,"slack_channel_name"?: string | null,"source"?: string | null,"stage"?: string,"start_date"?: string | null,"stripe_customer_id"?: string | null,"stripe_schedule_id"?: string | null,"target_audience"?: string | null,"topics_to_avoid"?: string | null,"website"?: string | null
                   }
                   Update: {
-                    "agency_id"?: string,"assets_location"?: string | null,"billing_day"?: number | null,"billing_email"?: string | null,"brand_voice"?: string | null,"challenge"?: string | null,"closed_at"?: string | null,"color"?: number,"competitors"?: string | null,"contact_name"?: string | null,"content_pillars"?: string | null,"contract_sent_at"?: string | null,"contract_signed_at"?: string | null,"country"?: string | null,"created_at"?: string,"email"?: string | null,"first_meeting_at"?: string | null,"handles"?: string | null,"id"?: string,"invoice_paid_at"?: string | null,"invoice_sent_at"?: string | null,"legal_name"?: string | null,"max_revisions"?: number | null,"monthly_retainer_cents"?: number | null,"more_details"?: string | null,"name"?: string,"notes"?: string | null,"onboarding_filled_at"?: string | null,"onboarding_sent_at"?: string | null,"onboarding_token"?: string,"owner_id"?: string | null,"package_id"?: string | null,"platforms"?: (string)[],"platforms_count"?: number | null,"posting_times"?: string | null,"posts_per_month"?: number | null,"slack_channel_id"?: string | null,"slack_channel_name"?: string | null,"source"?: string | null,"stage"?: string,"start_date"?: string | null,"stripe_customer_id"?: string | null,"stripe_schedule_id"?: string | null,"target_audience"?: string | null,"topics_to_avoid"?: string | null,"website"?: string | null
+                    "agency_id"?: string,"assets_location"?: string | null,"billing_day"?: number | null,"billing_email"?: string | null,"brand_voice"?: string | null,"challenge"?: string | null,"closed_at"?: string | null,"color"?: number,"competitors"?: string | null,"contact_name"?: string | null,"content_pillars"?: string | null,"contract_sent_at"?: string | null,"contract_signed_at"?: string | null,"country"?: string | null,"created_at"?: string,"email"?: string | null,"first_meeting_at"?: string | null,"handles"?: string | null,"id"?: string,"invoice_paid_at"?: string | null,"invoice_sent_at"?: string | null,"legal_name"?: string | null,"logo_path"?: string | null,"max_revisions"?: number | null,"monthly_retainer_cents"?: number | null,"more_details"?: string | null,"name"?: string,"notes"?: string | null,"onboarding_filled_at"?: string | null,"onboarding_sent_at"?: string | null,"onboarding_token"?: string,"owner_id"?: string | null,"package_id"?: string | null,"platforms"?: (string)[],"platforms_count"?: number | null,"posting_times"?: string | null,"posts_per_month"?: number | null,"slack_channel_id"?: string | null,"slack_channel_name"?: string | null,"source"?: string | null,"stage"?: string,"start_date"?: string | null,"stripe_customer_id"?: string | null,"stripe_schedule_id"?: string | null,"target_audience"?: string | null,"topics_to_avoid"?: string | null,"website"?: string | null
                   }
                   Relationships: [
                     {
@@ -299,14 +299,14 @@ isOneToOne: false
                   ]
                 },"files": {
                   Row: {
-                    "agency_id": string,"content_id": string,"created_at": string,"id": string,"mime": string | null,"name": string,"path": string,"size": number | null
+                    "agency_id": string,"content_id": string,"cover_path": string | null,"created_at": string,"id": string,"mime": string | null,"name": string,"path": string,"seconds": number | null,"size": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "agency_id": string,"content_id": string,"created_at"?: string,"id"?: string,"mime"?: string | null,"name": string,"path": string,"size"?: number | null
+                    "agency_id": string,"content_id": string,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"mime"?: string | null,"name": string,"path": string,"seconds"?: number | null,"size"?: number | null
                   }
                   Update: {
-                    "agency_id"?: string,"content_id"?: string,"created_at"?: string,"id"?: string,"mime"?: string | null,"name"?: string,"path"?: string,"size"?: number | null
+                    "agency_id"?: string,"content_id"?: string,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"mime"?: string | null,"name"?: string,"path"?: string,"seconds"?: number | null,"size"?: number | null
                   }
                   Relationships: [
                     {
@@ -403,14 +403,14 @@ isOneToOne: false
                   ]
                 },"members": {
                   Row: {
-                    "agency_id": string,"created_at": string,"email": string,"id": string,"name": string,"role": string,"user_id": string | null
+                    "agency_id": string,"created_at": string,"email": string,"id": string,"name": string,"photo_path": string | null,"role": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "agency_id": string,"created_at"?: string,"email": string,"id"?: string,"name"?: string,"role"?: string,"user_id"?: string | null
+                    "agency_id": string,"created_at"?: string,"email": string,"id"?: string,"name"?: string,"photo_path"?: string | null,"role"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "agency_id"?: string,"created_at"?: string,"email"?: string,"id"?: string,"name"?: string,"role"?: string,"user_id"?: string | null
+                    "agency_id"?: string,"created_at"?: string,"email"?: string,"id"?: string,"name"?: string,"photo_path"?: string | null,"role"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {

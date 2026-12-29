@@ -10,6 +10,7 @@
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
+  --color-sidebar: var(--sidebar);
   --color-faint: var(--faint);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
@@ -35,65 +36,119 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-good-line: var(--good-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+  --color-brand-hover: var(--brand-hover);
+  --color-canvas: var(--canvas);
+  --color-scrim: var(--scrim);
+  /* purple words are lighter than purple buttons on a dark page */
+  --text-color-brand: var(--brand-text);
+  --color-brand-text: var(--brand-text);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --shadow-raised: 0 1px 2px #0e0e120a;
+  --shadow-pop: 0 24px 64px -12px #0e0e1233, 0 2px 8px #0e0e1214;
 }
 
+/* The names and values follow the Figma file "Content Production OS", page "Linear design". */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #17171a;
+  --card: #ffffff;
+  --card-foreground: #17171a;
+  --popover: #ffffff;
+  --popover-foreground: #17171a;
+  --primary: #17171a;
+  --primary-foreground: #ffffff;
+  --secondary: #ececf0;
+  --secondary-foreground: #17171a;
+  --sidebar: #f8f8fa;
+  --canvas: #f6f6f8;
+  --muted: #f3f3f6;
+  --muted-foreground: #4c4c56;
+  --faint: #6b6b76;
+  --accent: #ececf0;
+  --accent-foreground: #17171a;
+  --destructive: #b93325;
+  --border: #ebebef;
+  --input: #dcdce2;
+  --ring: #6a3fc0;
+  --brand: #6a3fc0;
+  --brand-hover: #5a33a8;
+  --brand-text: #6a3fc0;
+  --brand-soft: #f1ebfc;
+  --good: #1f7a45;
+  --good-soft: #e6f4eb;
+  --good-line: #b5dcc4;
+  --warn: #8a5800;
+  --warn-soft: #fbf0d9;
+  --warn-line: #ebcf9a;
+  --bad: #b93325;
+  --bad-soft: #fcebe8;
+  --bad-line: #f0bdb6;
+  --scrim: #0e0e1252;
+  --dot-gray: #9a9aa5;
+  --dot-blue: #3b82e0;
+  --dot-amber: #e0a100;
+  --dot-orange: #e2603a;
+  --dot-teal: #12a594;
+  --dot-green: #1f9d57;
+  --dot-red: #c93a2b;
+  color-scheme: light;
 }
-
 .dark {
-  --background: #000000;
-  --foreground: #f5f5f3;
-  --card: #0e0e10;
-  --card-foreground: #f5f5f3;
-  --popover: #19191c;
-  --popover-foreground: #f5f5f3;
-  --primary: #f5f5f3;
-  --primary-foreground: #000000;
-  --secondary: #232327;
-  --secondary-foreground: #f5f5f3;
-  --muted: #19191c;
-  --muted-foreground: #a6a6ad;
-  --faint: #7e7e86;
-  --accent: #232327;
-  --accent-foreground: #f5f5f3;
-  --destructive: #ff766b;
-  --border: #232327;
-  --input: #3a3a40;
-  --ring: #9d8cff;
-  --brand: #9d8cff;
-  --brand-soft: #1d1935;
-  --good: #4cc38a;
-  --good-soft: #0c2a1d;
-  --warn: #efb44a;
-  --warn-soft: #2e2109;
-  --bad: #ff766b;
-  --bad-soft: #361513;
+  --background: #121215;
+  --foreground: #f3f3f5;
+  --card: #121215;
+  --card-foreground: #f3f3f5;
+  --popover: #1b1b1f;
+  --popover-foreground: #f3f3f5;
+  --primary: #f3f3f5;
+  --primary-foreground: #121215;
+  --secondary: #222227;
+  --secondary-foreground: #f3f3f5;
+  --sidebar: #17171a;
+  --canvas: #0b0b0d;
+  --muted: #1d1d21;
+  --muted-foreground: #b4b4bf;
+  --faint: #8f8f9b;
+  --accent: #222227;
+  --accent-foreground: #f3f3f5;
+  --destructive: #f08574;
+  --border: #222227;
+  --input: #34343b;
+  --ring: #7d55d6;
+  --brand: #7d55d6;
+  --brand-hover: #8c66e0;
+  --brand-text: #b79bf2;
+  --brand-soft: #271f3d;
+  --good: #5cc489;
+  --good-soft: #15291d;
+  --good-line: #28503a;
+  --warn: #e3b04f;
+  --warn-soft: #2d2312;
+  --warn-line: #57431f;
+  --bad: #f08574;
+  --bad-soft: #351b18;
+  --bad-line: #62312b;
+  --scrim: #000000a3;
+  --dot-gray: #7d7d89;
+  --dot-blue: #5a9bf0;
+  --dot-amber: #e8b437;
+  --dot-orange: #ee7a56;
+  --dot-teal: #2cc0ae;
+  --dot-green: #3dba74;
+  --dot-red: #ee6352;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -102,18 +157,33 @@
   }
   body {
     @apply bg-background text-foreground;
+    letter-spacing: -0.003em;
   }
   html {
     @apply font-sans;
   }
 }
-html { color-scheme: dark; }
-input[type="date"], input[type="datetime-local"] { color-scheme: dark; }
 input[type="checkbox"] { appearance: none; display: inline-grid; place-content: center; border: 1px solid var(--input); border-radius: 4px; background: var(--card); cursor: pointer; }
 input[type="checkbox"]:hover { border-color: var(--faint); }
 input[type="checkbox"]:checked { border-color: var(--brand); background: var(--brand); }
-input[type="checkbox"]:checked::before { content: ""; width: 0.6em; height: 0.6em; background: #000; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); }
+input[type="checkbox"]:checked::before { content: ""; width: 0.6em; height: 0.6em; background: #fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); }
 input[type="checkbox"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 input[type="radio"] { accent-color: var(--brand); }
+a, button, select, summary, [role="option"] { -webkit-tap-highlight-color: transparent; }
 summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Covers scale with their own width, so one drawing works from a thumbnail to a full post. */
+.cover { container-type: inline-size; }
+.cover-title { font-size: 14cqw; line-height: 1.12; letter-spacing: -0.02em; }
+/* Lists and tables run from edge to edge of the page. Inside a box they lose their own frame. */
+[data-frame] { border-bottom-width: 1px; }
+[data-lines] > li, [data-frame] > li { padding-inline: 16px; }
+@media (min-width: 640px) { [data-lines] > li, [data-frame] > li { padding-inline: 20px; } }
+[data-lines] { border-bottom-width: 1px; }
+[data-box] { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+[data-box] > [data-frame], [data-box] > [data-lines] { border-bottom: 0; }
+[data-box] [data-lines] > li, [data-box] [data-frame] > li { padding-inline: 16px; }
+/* The narrow column and the side panel have their own padding, so nothing inside adds more. */
+[data-side] [data-lines], [data-side] [data-frame], [data-plain] [data-lines], [data-plain] [data-frame] { border: 0; }
+[data-side] [data-lines] > li, [data-side] [data-frame] > li, [data-plain] [data-lines] > li, [data-plain] [data-frame] > li { padding-inline: 0; }

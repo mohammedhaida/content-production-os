@@ -16,7 +16,7 @@ export function CalEmbed({ link }: { link: string }) {
       document.head.appendChild(Object.assign(document.createElement("script"), { src: "https://app.cal.com/embed/embed.js", async: true }));
       w.Cal("init", { origin: "https://app.cal.com" });
     }
-    w.Cal("inline", { elementOrSelector: box.current, calLink: link, config: { theme: "dark", layout: "month_view" } });
+    w.Cal("inline", { elementOrSelector: box.current, calLink: link, config: { theme: "light", layout: "month_view" } });
   }, [link]);
   return <>
     <div ref={box} className="min-h-[600px] w-full" />

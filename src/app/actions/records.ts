@@ -72,8 +72,8 @@ export async function deleteRecord(key: EntityKey, id: string): Promise<Result> 
       }
     }
     if (key === "content") {
-      const { data: files } = await admin().from("files").select("path").eq("agency_id", m.agencyId).eq("content_id", id);
-      if (files?.length) await admin().storage.from("files").remove(files.map((x) => x.path));
+      const { data: files } = await admin().from("files").select("path,cover_path").eq("agency_id", m.agencyId).eq("content_id", id);
+      if (files?.length) await admin().storage.from("files").remove(files.flatMap((x) => [x.path, ...(x.cover_path ? [x.cover_path] : [])]));
     }
     const { error } = await (await table(e.table)).delete().eq("id", id).eq("agency_id", m.agencyId);
     if (error) throw dbError(error.message);

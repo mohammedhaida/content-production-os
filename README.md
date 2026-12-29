@@ -18,8 +18,15 @@ Sending the contract is one click. After that, the invoice, welcome email, clien
 | | |
 |---|---|
 | ![Sales pipeline](docs/screenshots/pipeline.png) | ![Client page](docs/screenshots/client.png) |
-| ![Content board](docs/screenshots/content.png) | ![Content calendar](docs/screenshots/calendar.png) |
+| ![Post page with a preview for each platform](docs/screenshots/post.png) | ![Content calendar](docs/screenshots/calendar.png) |
+| ![Content board](docs/screenshots/content.png) | ![Client results](docs/screenshots/portal-performance.png) |
 | ![Invoices](docs/screenshots/invoices.png) | ![Client portal](docs/screenshots/portal.png) |
+
+The clients in these pictures are made up.
+
+**New design, December 2026.** Light and dark mode, a phone layout, client logos, video covers, and a preview of each post on Instagram, TikTok, YouTube and LinkedIn. The first, black version is still here under the tag `black-design`.
+
+**Good to know.** Stripe, Resend, Slack and Cal.com have only been tried in test mode or with stand-ins so far, not with live accounts. Run a fake client through before you use it with real ones.
 
 ## Try it on your computer
 
@@ -67,6 +74,8 @@ git pull && docker compose up -d --build           # updates apply database chan
 ```
 
 Keep a copy of `.env` with your backups. Without its `ENCRYPTION_KEY`, saved integrations can't be read.
+
+Coming from the black version? Run `docker/backup.sh` first, then the update line above. It adds the new database fields for you.
 
 ### Monitoring
 

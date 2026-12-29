@@ -22,13 +22,13 @@ export async function linkAccess(user: { id: string; email?: string; email_confi
 export const getMember = cache(async () => {
   const user = await getUser();
   if (!user) return null;
-  const rows = must(await admin().from("members").select("id,role,name,email,agency_id,agencies(id,name,slug)").eq("user_id", user.id).order("created_at"));
+  const rows = must(await admin().from("members").select("id,role,name,email,agency_id,agencies(id,name,slug,logo_path)").eq("user_id", user.id).order("created_at"));
   if (!rows.length) return null;
   const wanted = (await cookies()).get(AGENCY_COOKIE)?.value;
   const m = rows.find((r) => r.agency_id === wanted) ?? rows[0];
   const role = m.role as Role;
   return { id: m.id, userId: user.id, name: m.name || m.email, email: m.email, role, agencyId: m.agency_id, agency: m.agencies!,
-    isAdmin: RANK[role] >= 1, all: rows.map((r) => ({ id: r.agency_id, name: r.agencies!.name })) };
+    isAdmin: RANK[role] >= 1, all: rows.map((r) => ({ id: r.agency_id, name: r.agencies!.name, logo_path: r.agencies!.logo_path })) };
 });
 export type Member = NonNullable<Awaited<ReturnType<typeof getMember>>>;
 
@@ -52,7 +52,7 @@ export async function portalAccess(clientId: string) {
   const user = await getUser();
   if (!user || !/^[0-9a-f-]{36}$/i.test(clientId)) return null;
   const db = admin();
-  const { data: client } = await db.from("clients").select("id,name,color,contact_name,email,posts_per_month,agency_id,max_revisions,agencies(name,sender_email)").eq("id", clientId).maybeSingle();
+  const { data: client } = await db.from("clients").select("id,name,color,contact_name,email,posts_per_month,agency_id,max_revisions,logo_path,agencies(name,sender_email,logo_path)").eq("id", clientId).maybeSingle();
   if (!client) return null;
   const { data: cu } = await db.from("client_users").select("email").eq("client_id", clientId).eq("user_id", user.id).maybeSingle();
   if (cu) return { client, email: cu.email, preview: false };

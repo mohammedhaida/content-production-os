@@ -17,4 +17,4 @@ export function ContractSeen({ token }: { token: string }) {
 }
 
 export const SignLink = ({ token, href }: { token: string; href: string }) =>
-  <Button size="lg" className="w-full" asChild><a href={href} onClick={() => void contractSeen(token, "sign_started").catch(() => {})}>Continue to sign</a></Button>;
+  <Button size="lg" className="w-full" asChild><a href={href} onClick={() => void contractSeen(token, "sign_started").catch(() => {})}>Review and sign</a></Button>;

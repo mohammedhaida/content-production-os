@@ -11,5 +11,5 @@ export function StateForm({ action, submit, children, className = "space-y-4", v
   // onSubmit instead of action=, so React doesn't clear the fields when there's an error
   return <form className={className} onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); startTransition(() => run(fd)); }}>
     {children}{state?.error && <p role="alert" className="text-sm text-bad">{state.error}</p>}
-    <Button className="w-full" size="lg" variant={variant} disabled={pending}>{pending ? "One moment…" : submit}</Button></form>;
+    <Button className="w-full" size="lg" variant={variant} disabled={pending}>{pending ? "One moment" : submit}</Button></form>;
 }

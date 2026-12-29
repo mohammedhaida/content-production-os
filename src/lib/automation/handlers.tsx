@@ -49,7 +49,7 @@ export const handlers: Handler[] = [
         if (!id) {
           const terms = c.terms as unknown as Terms;
           const { pdf, pages } = await contractPdf(c.name, c.body || contractText(agency.contract_template, terms), terms);
-          id = await createEnvelope(provider, { title: c.name, externalId: c.id, pdf, page: pages, email: client.email, name: client.contact_name || client.name });
+          id = await createEnvelope(provider, { title: c.name, externalId: c.id, pdf, page: pages, email: client.email, name: client.contact_name || client.name, back: `${contractLink(c.view_token)}?signed=1` });
           must(await db.from("contracts").update({ document_id: id, provider: "documenso" }).eq("id", c.id).select("id"));
         }
         const draft = (await getEnvelope(provider, id)).status === "DRAFT";

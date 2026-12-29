@@ -27,8 +27,8 @@ const guardedLookup: LookupFunction = (host, opts, cb) =>
   });
 
 /** For URLs typed in by users. No redirects, 10s limit; private addresses are blocked on the hosted version. */
-export function safeRequest(url: string, init: { method?: string; headers?: Record<string, string>; body?: string | Buffer } = {}) {
-  return new Promise<{ status: number; text: string }>((resolve, reject) => {
+export function safeRequest(url: string, init: { method?: string; headers?: Record<string, string>; body?: string | Buffer; max?: number } = {}) {
+  return new Promise<{ status: number; text: string; data: Buffer }>((resolve, reject) => {
     const u = new URL(url);
     if (!["http:", "https:"].includes(u.protocol)) return reject(new Error("Only http and https URLs are allowed."));
     if (env.hosted) {
@@ -40,10 +40,9 @@ export function safeRequest(url: string, init: { method?: string; headers?: Reco
       method: init.method ?? "GET", headers: init.headers, signal: AbortSignal.timeout(10_000),
       ...(env.hosted ? { lookup: guardedLookup } : {}),
     }, (res) => {
-      let text = "";
-      res.setEncoding("utf8");
-      res.on("data", (d) => { text += d; if (text.length > 1_000_000) req.destroy(new Error("Response too large.")); });
-      res.on("end", () => resolve({ status: res.statusCode ?? 0, text }));
+      const parts: Buffer[] = []; let size = 0;
+      res.on("data", (d: Buffer) => { parts.push(d); size += d.length; if (size > (init.max ?? 1_000_000)) req.destroy(new Error("Response too large.")); });
+      res.on("end", () => { const data = Buffer.concat(parts); resolve({ status: res.statusCode ?? 0, text: data.toString("utf8"), data }); });
       res.on("error", reject);
     });
     req.on("error", reject);

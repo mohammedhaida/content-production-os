@@ -58,6 +58,9 @@ export const ReviewEmail = ({ count, agency, portalUrl }: { count: number; agenc
 );
 /** An invisible image: loading it tells us the email was opened. */
 const Pixel = ({ src }: { src?: string }) => (src ? <Img src={src} width="1" height="1" alt="" /> : null);
+export const MeetingEmail = ({ name, what, when, url, agency }: { name?: string | null; what: string; when: string; url?: string | null; agency: string }) => (
+  <Layout preview={`${what}, ${when}`} title={`${what} with ${agency}`} agency={agency}><P>Hi{name ? ` ${name.trim().split(" ")[0]}` : ""}, we have a call planned.</P><P><b>{when}</b></P>{url ? <Cta href={url}>Join the call</Cta> : <P>We&apos;ll send you the call link before we start.</P>}<P>Need another time? Just reply to this email.</P></Layout>
+);
 export const ReminderEmail = ({ title, text, button, url, agency, pixel }: { title: string; text: string; button: string; url: string; agency: string; pixel?: string }) => (
   <Layout preview={text} title={title} agency={agency}><P>{text}</P><Cta href={url}>{button}</Cta><P>Questions? Just reply to this email.</P><Pixel src={pixel} /></Layout>
 );

@@ -40,3 +40,6 @@ export const dueBy = (d: string) => dueIn(d).replace(/^(Late|Today|Tomorrow)/, (
 export const addDays = (n: number) => isoDay(new Date(Date.now() + n * 86400_000));
 /** The last `n` months as YYYY-MM, oldest first. */
 export const lastMonths = (n: number) => { const d = new Date(); return Array.from({ length: n }, (_, i) => isoDay(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - n + 1 + i, 1))).slice(0, 7)); };
+
+/** "BRI-005" from "BRI-005 · Brightwave Studio": the client is already on screen. */
+export const invoiceNo = (name: unknown) => String(name ?? "").split(" · ")[0];

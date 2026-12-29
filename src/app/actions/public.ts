@@ -99,6 +99,7 @@ export async function sandboxSign(token: string, _: FormState, fd: FormData): Pr
   const r = must(await admin().from("contracts").update({ status: "Signed", signer_name: name, signed_at: new Date().toISOString() }).eq("view_token", token).eq("provider", "sandbox").eq("status", "Sent").select("id"));
   if (!r.length) return { error: "This contract can't be signed any more." };
   await kick();
+  revalidatePath(`/contract/${token}`); // the page now says what comes next
   return { sent: "Signed. The invoice is on its way." };
 }
 export async function sandboxPay(token: string): Promise<FormState> {

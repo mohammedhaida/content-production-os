@@ -14,7 +14,7 @@ export const steps = (e: Auto) => e.event_runs.filter((r) => r.handler !== "Outg
 export function AutoStatus({ events }: { events: Auto[] }) {
   const working = events.some((e) => e.status === "pending" || e.status === "running"), stuck = events.filter((e) => e.error && e.status !== "done");
   if (!working && !stuck.length) return null;
-  return <div className="mb-6 space-y-2"><AutoRefresh active={working} />
+  return <div className="space-y-2"><AutoRefresh active={working} />
     {working && !stuck.length && <p role="status" className="text-muted-foreground">Automatic steps are running.</p>}
-    {stuck.map((e) => <div key={e.id} className="flex items-start justify-between gap-4 rounded-xl bg-bad-soft px-4 py-3"><div className="min-w-0"><p className="font-medium">{eventName(e.type)}: one step didn&apos;t run <Tag>{e.status}</Tag></p><p className="whitespace-pre-wrap text-muted-foreground [overflow-wrap:anywhere]">{e.error}</p></div><RetryButton id={e.id} /></div>)}</div>;
+    {stuck.map((e) => <div key={e.id} className="flex items-start justify-between gap-4 rounded-xl border border-bad-line bg-bad-soft px-4 py-3"><div className="min-w-0"><p className="font-medium">{eventName(e.type)}: one step didn&apos;t run <Tag>{e.status}</Tag></p><p className="whitespace-pre-wrap text-muted-foreground [overflow-wrap:anywhere]">{e.error}</p></div><RetryButton id={e.id} /></div>)}</div>;
 }

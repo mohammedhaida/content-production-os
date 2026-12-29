@@ -31,6 +31,14 @@ const PEOPLE = [
 const PLAT = [["Instagram"], ["TikTok"], ["Instagram", "TikTok"], ["LinkedIn"]], FORMATS = ["Reel", "Carousel", "Static Post", "Story"];
 const TOPICS = ["Behind the scenes", "A day in the business", "Three ways to get started", "Meet the team", "Your most-asked questions", "A common mistake", "How the process works", "One useful tip", "A customer story", "The details that matter"];
 const STATUS = ["Idea", "In Production", "Revisions", "Ready for Client Review", "Client Approved", "Scheduled", "Published", "Published", "Idea", "In Production"];
+const ASKS = ["Could the first line be shorter? It gets cut off on my phone.", "Can we swap the second tip for the candle one? The vase is sold out.", "Please say 18 grams, not 15. Everything else is perfect."];
+const SOPS: Record<string, string> = {
+  "Run a discovery call": "1. Read their answers\nThey are on the lead's page.\n2. Ask what gets in the way\nLet them talk first.\n3. Agree the next step\nPick a package together, or say honestly it isn't a fit.",
+  "Onboard a new retainer client": "1. Check the form\nChase it after three days.\n2. Plan the kickoff call\nBook it from the Onboarding page.\n3. Collect logins and files\nNever by chat.",
+  "Produce and review content": "1. Write the brief\nUse the brand voice and topics on the client page.\n2. Make the first version\nUpload it to the post, not to a chat.\n3. Check it inside the team\nRead the caption on a phone before you send it.\n4. Send it to the client\nThey get an email with a link to approve it.",
+  "Publish and check scheduled content": "1. Publish at the agreed time\nThe calendar shows what goes out today.\n2. Open the live post\nCheck the picture, caption and tags.\n3. Add the link to the post",
+  "Invoice monthly retainers": "1. Check who is active\nInvoices go out on their own for active clients.\n2. Look at late ones\nSend a reminder from the Money page.\n3. Mark bank transfers as paid",
+};
 let k = 0;
 for (const [name, stage, contact_name, mail, source, pack, age, challenge] of PEOPLE) {
   const p = pack === null ? null : packs[pack], step = ["Call Booked", "Qualified", "Contract Sent", "Invoice Sent", "Paid - Onboarding", "Closed - Active Client"].indexOf(stage), active = step === 5;
@@ -53,8 +61,9 @@ for (const [name, stage, contact_name, mail, source, pack, age, challenge] of PE
   if (active) {
     must(await db.from("onboarding_submissions").insert({ ...link, submitted_at: iso(age + 5), answers: { legal_name: `${name} LLC`, brand_name: name, country: "United States", brand_voice: "Warm, clear, a little playful", platforms: ["Instagram", "TikTok"] } }).select("id"));
     const items = must(await db.from("content_items").insert(TOPICS.map((t, i) => { const status = STATUS[i], platforms = PLAT[(i + k) % 4]; return {
-      ...link, title: `${name.split(" ")[0]}: ${t}`, status, assignee_id: team[(i + k) % 3], platforms, format: FORMATS[(i + k) % 4], description: "Show the preparation behind the work. Keep it short and natural.", caption: "A look at how we do it.",
+      ...link, title: t, status, assignee_id: team[(i + k) % 3], platforms, format: FORMATS[(i + k) % 4], description: "Show the preparation behind the work. Keep it short and natural.", caption: "A look at how we do it.",
       publish_date: status === "Published" ? date(-3 - i * 2 - k) : ["Scheduled", "Client Approved"].includes(status) ? date(2 + i - k) : null }; })).select("*"));
+    must(await db.from("content_reviews").insert({ agency_id: agency, content_id: items[2].id, decision: "changes_requested", feedback: ASKS[k % 3], reviewer_email: mail, created_at: iso(-1) }).select("id"));
     for (const it of items.filter((x) => ["Scheduled", "Published"].includes(x.status))) for (const platform of it.platforms) {
       const v = it.status === "Published" ? 4000 + ((k * 7919 + it.title.length * 911) % 24000) : 0; k++;
       must(await db.from("posts").insert({ ...link, content_id: it.id, name: it.title, platform, status: it.status, publish_date: it.publish_date, impressions: v, reach: Math.round(v * 0.76), likes: Math.round(v * 0.06), comments: Math.round(v * 0.004), shares: Math.round(v * 0.007), saves: Math.round(v * 0.012), clicks: Math.round(v * 0.006) }).select("id")); }
@@ -64,7 +73,7 @@ for (const [name, stage, contact_name, mail, source, pack, age, challenge] of PE
 // The database picks colours by newest client, but these are backdated, so give each its own here.
 const made = must(await db.from("clients").select("id").eq("agency_id", agency).order("created_at"));
 for (const [color, c] of made.entries()) must(await db.from("clients").update({ color }).eq("id", c.id).select("id"));
-must(await db.from("sops").insert([["Run a discovery call", "Sales", "Qualify the lead and agree the next step."], ["Onboard a new retainer client", "Onboarding", "Collect the information and access needed to start delivery."], ["Produce and review content", "Fulfillment", "Move each piece from approved idea to publish-ready asset."], ["Publish and check scheduled content", "Fulfillment", "Publish approved content reliably and verify the result."], ["Invoice monthly retainers", "Finance", "Keep retainer billing consistent and track payment."]].map(([name, department, purpose]) => ({ agency_id: agency, name, department, purpose, body: "1. \n2. \n3. " }))).select("id"));
+must(await db.from("sops").insert([["Run a discovery call", "Sales", "Qualify the lead and agree the next step."], ["Onboard a new retainer client", "Onboarding", "Collect the information and access needed to start delivery."], ["Produce and review content", "Fulfillment", "Move each piece from approved idea to publish-ready asset."], ["Publish and check scheduled content", "Fulfillment", "Publish approved content reliably and verify the result."], ["Invoice monthly retainers", "Finance", "Keep retainer billing consistent and track payment."]].map(([name, department, purpose]) => ({ agency_id: agency, name, department, purpose, body: SOPS[name], done: true }))).select("id"));
 must(await db.from("expenses").insert([["Kickoff filming travel", 8000, -4], ["Product photography", 32500, -9], ["Freelance video editing", 45000, -14], ["Cloud hosting", 18500, -20], ["Campaign creative assets", 32000, -48], ["Freelance editing", 75000, -75], ["Licensed music pack", 9900, -100]].map(([name, a, d]) => ({ agency_id: agency, name: name as string, amount_cents: a as number, spent_on: date(d as number) }))).select("id"));
 must(await db.from("subscriptions").insert([["Adobe Creative Cloud", 6000, "months", 12], ["Canva Pro", 1500, "months", 9], ["Social scheduler", 7500, "months", 20], ["Stock footage library", 24000, "years", 30]].map(([name, c, b, d]) => ({ agency_id: agency, name: name as string, cost_cents: c as number, billing: b as string, renewal_date: date(d as number) }))).select("id"));
 must(await db.from("agencies").update({ automations_paused: false }).eq("id", agency).select("id"));

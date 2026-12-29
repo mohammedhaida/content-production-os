@@ -22,3 +22,12 @@ export const QUESTIONS: Question[] = [
   { key: "campaigns", label: "Do you have any upcoming campaigns or launches?", type: "long" },
   { key: "anything_else", label: "Is there anything else we should know?", type: "long" },
 ];
+
+/** The form in five short steps. Every question above belongs to one of them. */
+export const STEPS: { title: string; keys: string[]; minutes: number }[] = [
+  { title: "Your business", minutes: 4, keys: ["legal_name", "brand_name", "country", "billing_email", "website"] },
+  { title: "Your audience", minutes: 4, keys: ["target_audience", "platforms", "handles"] },
+  { title: "Your voice", minutes: 6, keys: ["brand_voice", "content_pillars", "topics_to_avoid", "competitors"] },
+  { title: "Your files", minutes: 4, keys: ["assets_location", "posting_times", "campaigns"] },
+  { title: "Your accounts", minutes: 2, keys: ["social_access", "anything_else"] },
+];

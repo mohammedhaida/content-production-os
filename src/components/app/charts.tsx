@@ -1,9 +1,11 @@
 import { monthName, shortMoney } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-/** Money in and out per month. Every bar carries its value, so nothing depends on colour alone. */
+/** Money in and out per month. This month stands out; what was spent sits beside what came in. */
 export function InOut({ data }: { data: { month: string; revenue: number; expenses: number }[] }) {
-  const max = Math.max(1, ...data.flatMap((d) => [d.revenue, d.expenses])), h = (v: number) => Math.max(3, (v / max) * 220);
-  return <ol className="flex items-end gap-3 overflow-x-auto sm:gap-6" aria-label="Received and spent by month">{data.map((d) => <li key={d.month} className="min-w-0 flex-1 sm:min-w-16 text-center text-xs text-faint">
-    <div className="flex items-end gap-1">{([["Received", d.revenue, "bg-brand"], ["Spent", d.expenses, "bg-input"]] as const).map(([l, v, c]) => <div key={l} title={`${l}: ${shortMoney(v)}`} className="min-w-0 flex-1"><div className={`pb-1.5 whitespace-nowrap tabular-nums ${l === "Spent" ? "max-sm:invisible max-sm:w-0" : ""}`}><span className="sr-only">{l} </span>{v ? shortMoney(v) : ""}</div><div className={`rounded-md ${c}`} style={{ height: h(v) }} /></div>)}</div>
-    <div className="pt-2.5">{monthName(d.month, { month: "short" })}</div></li>)}</ol>;
+  const max = Math.max(1, ...data.flatMap((d) => [d.revenue, d.expenses])), h = (v: number) => (v ? Math.max(3, (v / max) * 224) : 2);
+  return <ol className="flex h-[284px] items-end gap-2 sm:gap-4" aria-label="Received and spent by month">{data.map((d, i) => { const now = i === data.length - 1; return <li key={d.month} className="min-w-0 flex-1 text-center text-[13px]">
+    <div className="flex items-end justify-center gap-[5px]"><div className="w-full max-w-[52px]" title={`Received: ${shortMoney(d.revenue)}`}><div className="pb-1.5 whitespace-nowrap tabular-nums"><span className="sr-only">Received </span>{d.revenue ? shortMoney(d.revenue) : ""}</div><div className={cn("rounded", "bg-brand", !now && "opacity-45")} style={{ height: h(d.revenue) }} /></div>
+      <div className="w-5 shrink-0" title={`Spent: ${shortMoney(d.expenses)}`}><span className="sr-only">Spent {shortMoney(d.expenses)}</span><div className="rounded bg-faint/50" style={{ height: h(d.expenses) }} /></div></div>
+    <div className="pt-2.5 text-faint">{monthName(d.month, { month: "short" })}</div></li>; })}</ol>;
 }

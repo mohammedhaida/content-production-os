@@ -10,6 +10,6 @@ export default async function Pay({ params }: PageProps<"/sandbox/pay/[token]">)
   if (!env.sandbox) notFound();
   const { token } = await params, { data: i } = await admin().from("invoices").select("name,status,amount_cents").eq("sandbox_token", token).maybeSingle();
   if (!i) notFound();
-  return <Centered title={money(i.amount_cents)}><p className="mb-4 rounded-lg bg-warn-soft px-4 py-2.5 text-warn">Sandbox: this page stands in for Stripe. No money moves.</p><p className="mb-6 text-muted-foreground">{i.name}</p>
+  return <Centered title={money(i.amount_cents)} sub={i.name}><p className="mb-5 rounded-lg bg-warn-soft px-4 py-2.5 text-warn">Sandbox: this page stands in for Stripe. No money moves.</p>
     {["Sent", "Overdue"].includes(i.status) ? <StateForm action={sandboxPay.bind(null, token)} submit="Pay invoice" /> : <p className="rounded-lg bg-muted px-4 py-3">This invoice is {i.status.toLowerCase()}.</p>}</Centered>;
 }
