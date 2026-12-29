@@ -1,3 +1,5 @@
+![Content Production OS: one place to run a content agency](docs/banner.png)
+
 # Content Production OS
 
 One place to run a content agency, from the first call to the monthly invoice.
